@@ -75,6 +75,7 @@ public class CommonUtils {
             HttpResponse<String> httpResponse = httpClient.send(httpRequest.build(), BodyHandlers.ofString());
             int statusCode = httpResponse.statusCode();
             String responseStr = httpResponse.body();
+            //Below status code is changed as we changed in server side from 202 to 200,201
             if (statusCode != 200 && statusCode != 201 && statusCode != 202) {
                 try {
                     JSONObject errorJson = new JSONObject(responseStr);
@@ -139,7 +140,8 @@ public class CommonUtils {
                         httpClient.send(httpRequest.GET().build(), BodyHandlers.ofString());
                 int statusCode = httpResponse.statusCode();
                 String responseStr = httpResponse.body();
-                if (statusCode != 200 && statusCode != 201 && statusCode != 202) {
+                //Below status code is changed as we changed in server side from 202 to 200,201
+                if (statusCode != 200 && statusCode != 201 && statusCode != 202 ) {
                     try {
                         JSONObject errorJson = new JSONObject(responseStr);
                         if (errorJson.has("message")) {
