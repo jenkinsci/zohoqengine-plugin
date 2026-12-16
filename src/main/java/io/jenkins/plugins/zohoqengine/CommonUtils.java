@@ -17,7 +17,6 @@ import java.nio.charset.StandardCharsets;
 import jenkins.model.Jenkins;
 import org.json.JSONObject;
 
-
 public class CommonUtils {
     private static final String QENGINE_API_URL_PREFIX = "/api/v1/integration/";
     private static final String API_TOKEN = "Bearer ";
